@@ -1,0 +1,50 @@
+class personaje:
+    def __init__(self, nombre_personaje, vida_personaje, ataque_personaje):
+        self.nombre = nombre_personaje
+        self.vida = vida_personaje
+        self.ataque = ataque_personaje
+        
+    def presentarse(self):
+        print("Hola, soy", self.nombre, "y tengo", self.vida, "de vida y", self.ataque, "de ataque")
+        
+    def atacar(self, enemigo):
+        print("\n" + self.nombre + " ataca a " + enemigo.nombre + " con una fuerza de " + str(self.ataque))
+        enemigo.recibir_ataque(self.ataque)
+        
+    def recibir_ataque(self, ataque_recibido):
+        self.vida = self.vida - ataque_recibido
+        # CORRECCIÓN: Si la vida es menor o igual a cero, está derrotado
+        if self.vida <= 0:
+            print("¡" + self.nombre + " ha sido derrotado!")
+        else:
+            print("A " + self.nombre + " le quedan " + str(self.vida) + " de vida.")
+
+# --- Configuración de la batalla ---
+guerrero = personaje("Thor", 40, 13)
+mago = personaje("Lebiosa", 50, 10)
+
+print("--- PRESENTACIÓN DE LOS LUCHADORES ---")
+guerrero.presentarse()
+mago.presentarse()
+print("---------------------------------------")
+print("¡QUE EMPIECE EL DUELO!")
+
+# --- EL BUCLE DEL RETO DE LA SEMANA 2 ---
+# El juego sigue corriendo mientras AMBOS tengan vida mayor a 0
+while guerrero.vida > 0 and mago.vida > 0:
+    
+    # Turno del Guerrero
+    guerrero.atacar(mago)
+    
+    # Si el mago muere con este golpe, rompemos el bucle de inmediato
+    if mago.vida <= 0:
+        break
+        
+    # Turno del Mago (solo ataca si sobrevivió)
+    mago.atacar(guerrero)
+
+print("\n--- EL DUELO HA TERMINADO ---")
+if guerrero.vida > 0:
+    print("¡El ganador indiscutible es THOR!")
+else:
+    print("¡El ganador indiscutible es LEBIOSA!")
